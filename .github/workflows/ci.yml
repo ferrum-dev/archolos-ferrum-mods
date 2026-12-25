@@ -1,0 +1,71 @@
+# Pull request: build, test, then merge it. Main: release every new mod version.
+name: CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+concurrency: ci-${{ github.ref }}
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: New code needs a new VERSION
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./tools/releases.ps1 -CheckBump origin/${{ github.base_ref }}
+      - name: Build and test
+        run: ./tools/check.ps1
+      - name: Package
+        run: ./tools/package.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mods
+          path: dist/*.zip
+
+  merge:
+    needs: build
+    if: >-
+      github.event_name == 'pull_request' && !github.event.pull_request.draft &&
+      github.event.pull_request.user.login == github.repository_owner &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge the tested commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh pr merge ${{ github.event.pull_request.number }} --repo ${{ github.repository }}
+          --squash --delete-branch --match-head-commit ${{ github.event.pull_request.head.sha }}
+
+  # in this run: a merge made with the workflow token does not start another one
+  release:
+    needs: [build, merge]
+    if: >-
+      !cancelled() && needs.build.result == 'success' &&
+      (github.event_name == 'push' || needs.merge.result == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: mods
+          path: dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: ./tools/releases.ps1

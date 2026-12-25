@@ -1,0 +1,3 @@
+#!/bin/sh
+# every commit builds all mods and runs all tests
+exec powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/check.ps1
