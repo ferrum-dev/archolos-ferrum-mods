@@ -1,12 +1,12 @@
 # Mods for The Chronicles of Myrtana: Archolos
 
-One repository for all mods (private, `ferrum-dev/archolos-mods`). A mod is a folder with a `VERSION` file. Union plugins (C++, Win32) for `Gothic2.exe` 2.6 fix.
+One repository for all mods (private, `ferrum-dev/archolos-ferrum-mods`). A mod is a folder with `mod\Version.h`. The layout and texts follow the user's `ferrum-dev/gothic3-ferrum-mods`: `<Mod>\mod`, `<Mod>\tests`, `<Mod>\package`. Union plugins (C++, Win32) for `Gothic2.exe` 2.6 fix.
 
 ## Language
 
 - Talk to the user in Russian.
 - Everything on GitHub is in English: commit messages, pull request titles and bodies, release notes, the repository description, documentation, code comments, this file.
-- A mod's documentation is `README.md` (English) with a Russian copy `README_RU.md`; keep both up to date.
+- A mod's documentation is in `<Mod>\package`: `README.md` (English) with a Russian copy `README_RU.md`, and `CHANGELOG.md` (English); keep them and the root READMEs' tables up to date.
 
 ## Permission to use
 
@@ -19,7 +19,7 @@ The user allowed (2026-12-24), for every mod here: commits, pushes, pull request
 After any change:
 
 1. Change the code, add or update tests.
-2. `tools\check.ps1` with 0 FAIL. If `<Mod>\src` or `<Mod>\CMakeLists.txt` changed and that version is already released, raise `<Mod>\VERSION` and update the mod's documentation.
+2. `tools\check.ps1` with 0 FAIL. If `<Mod>\mod` or `<Mod>\CMakeLists.txt` changed and that version is already released, raise `MOD_VERSION`, add a `CHANGELOG.md` entry (it becomes the release notes) and update the documentation.
 3. Branch, commit, push, `gh pr create`. CI builds, tests, merges the pull request and releases `<Mod>-v<version>`. Do not poll CI.
 4. If the game is closed, `tools\check.ps1 -Install`.
 
@@ -31,7 +31,7 @@ After any change:
 - Do not force-close the game or install a DLL while it runs. A copy of a replaced DLL stays in `backup\`.
 - Do not delete or overwrite anything that is not ours without a copy.
 - Libraries may be downloaded into `deps\` (allowed by the user); versions are pinned in `tools\get-deps.ps1`.
-- Keep engine-free logic in `src\<Mod>Logic.h` and test it. Only a test in the game confirms that a mod works there: say so.
+- Keep engine-free logic in `mod\<Mod>Logic.h` and test it. Only a test in the game confirms that a mod works there: say so.
 
 ## Commands
 

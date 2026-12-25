@@ -12,6 +12,7 @@
 #include <ZenGin/zGothicAPI.h>
 
 #include "EscEndDialogLogic.h"
+#include "Version.h"
 
 namespace {
 using namespace Gothic_II_Addon;

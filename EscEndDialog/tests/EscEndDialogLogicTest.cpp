@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <cstdio>
 
-#include "../src/EscEndDialogLogic.h"
+#include "../mod/EscEndDialogLogic.h"
 
 using namespace escenddialog;
 
