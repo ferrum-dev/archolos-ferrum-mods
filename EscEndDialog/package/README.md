@@ -52,7 +52,7 @@ EscInSubmenu=1   ; 0: in a submenu ESC only highlights the back entry
 
 ## Compatibility and known limitations
 
-- Confirmed in game by the author with Russian text (December 2026, the build of 1.0.0; 1.0.1 behaves the same). Other languages have not been tried.
+- Confirmed in game by the author with Russian text (December 2026, version 1.0.1: the main list of topics and a teacher's submenu). Other languages have not been tried.
 - Rare exit entries with their own text instead of the standard end string are not chosen.
 - If Enter is bound to scrolling the list up or down, ESC scrolls instead of choosing.
 - One function is hooked (`zCViewDialogChoice::HandleEvent`); another mod that changes it may conflict.
