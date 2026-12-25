@@ -1,6 +1,6 @@
 # Mods for The Chronicles of Myrtana: Archolos
 
-One repository for all mods (private, `ferrum-dev/archolos-ferrum-mods`). A mod is a folder with `mod\Version.h`. The layout and texts follow the user's `ferrum-dev/gothic3-ferrum-mods`: `<Mod>\mod`, `<Mod>\tests`, `<Mod>\package`. Union plugins (C++, Win32) for `Gothic2.exe` 2.6 fix.
+One repository for all mods (public, `ferrum-dev/archolos-ferrum-mods`). A mod is a folder with `mod\Version.h`. The layout and texts follow the user's `ferrum-dev/gothic3-ferrum-mods`: `<Mod>\mod`, `<Mod>\tests`, `<Mod>\package`. Union plugins (C++, Win32) for `Gothic2.exe` 2.6 fix.
 
 ## Language
 
@@ -25,7 +25,7 @@ After any change:
 
 ## Rules
 
-- Never make the repository public unless asked directly.
+- The repository is public (the user asked on 2026-12-25): never commit personal data, local user paths or anything not ours to publish. Do not change its visibility unless asked directly.
 - Do not skip the commit check (`.githooks`); do not install when tests FAIL.
 - Do not change antivirus settings. If exe files cannot be written or started (`LNK1104`, "used by another process"), that is Bitdefender: tell the user.
 - Do not force-close the game or install a DLL while it runs. A copy of a replaced DLL stays in `backup\`.
