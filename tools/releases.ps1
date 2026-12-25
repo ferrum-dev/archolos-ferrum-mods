@@ -12,7 +12,9 @@ foreach ($mod in Get-ChildItem $root -Directory | Where-Object { Test-Path "$($_
     $version = $Matches[1]
     $tag = "$name-v$version"
     if ($CheckBump) {
-        $changed = @(git -C $root diff --name-only "$CheckBump...HEAD" -- "$name/mod" "$name/CMakeLists.txt")
+        # the mod's own sources and everything shared that goes into its DLL
+        $changed = @(git -C $root diff --name-only "$CheckBump...HEAD" -- "$name/mod" "$name/CMakeLists.txt" `
+            CMakeLists.txt cmake tools/get-sdk.ps1)
         if ($changed -and $released -contains $tag) { throw "$name changed but $tag is already released: raise MOD_VERSION" }
     } elseif ($released -notcontains $tag) {
         # release notes: the section of this version in the changelog

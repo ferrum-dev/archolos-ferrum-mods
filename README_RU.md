@@ -53,7 +53,7 @@ Pull request в `main` GitHub Actions собирает, проверяет и с
 <Мод>\tests\      тесты и заметки о проверке в игре
 <Мод>\package\    описания, история изменений, заметки разработки, build-release.ps1
 cmake\            общие правила сборки
-tools\            get-sdk.ps1, check.ps1, Build-ModRelease.ps1, Test-Release.ps1, releases.ps1, new-mod.ps1
+tools\            get-sdk.ps1, check.ps1, Build-ModRelease.ps1, Test-Release.ps1, releases.ps1, releases-test.ps1, new-mod.ps1
 ```
 
 ## Лицензия
