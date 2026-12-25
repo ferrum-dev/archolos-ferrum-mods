@@ -1,55 +1,57 @@
-# EscEndDialog — выход из диалога на ESC
+# EscEndDialog: leave a dialogue with ESC
 
-Мод для «The Chronicles of Myrtana: Archolos».
+*Русская версия: [README_RU.md](README_RU.md).*
 
-| Где | Что делает ESC |
+A mod for The Chronicles of Myrtana: Archolos.
+
+| Where | What ESC does |
 |---|---|
-| Главное меню реплик | выбирает «КОНЕЦ», разговор закрывается |
-| Подменю (обучение, варианты ответа) | выбирает «НАЗАД»; если есть «КОНЕЦ», то его |
-| Меню без такого пункта, реплика персонажа, вне диалога | как без мода |
+| Main list of dialogue topics | chooses the end entry, the conversation closes |
+| Submenu (training, answer options) | chooses the back entry; the end entry if there is one |
+| A menu without such an entry, a spoken line, outside dialogues | same as without the mod |
 
-Пункт выбирается так же, как клавишей Enter, поэтому его скрипт выполняется как обычно. Пункты узнаются по строкам самой игры (`DIALOG_ENDE`, `DIALOG_BACK`), а не по зашитому тексту.
+The entry is chosen the same way as with Enter, so its script runs as usual. Entries are recognised by the game's own strings (`DIALOG_ENDE`, `DIALOG_BACK`), not by hardcoded text.
 
-## Установка
+## Install
 
-Положить `EscEndDialog.dll` в `System\Autorun\` при закрытой игре. Удалить мод — удалить этот файл. В сохранения ничего не пишется.
+Put `EscEndDialog.dll` into `System\Autorun\` while the game is closed. To uninstall, delete the file. Nothing is written to savegames.
 
-## Настройки
+## Settings
 
-Необязательны, в `System\Gothic.ini`, действуют после перезапуска игры:
+Optional, in `System\Gothic.ini`, applied after a game restart:
 
 ```ini
 [ESCENDDIALOG]
-Enabled=1        ; 0 — мод ничего не делает
-EscInSubmenu=1   ; 0 — в подменю ESC только выделяет «НАЗАД»
+Enabled=1        ; 0: the mod does nothing
+EscInSubmenu=1   ; 0: in a submenu ESC only highlights the back entry
 ```
 
-## Если не работает
+## Troubleshooting
 
-`System\EscEndDialog.log` создаётся заново при каждом запуске игры.
+`System\EscEndDialog.log` is rewritten on every game start.
 
-| Строка | Значит |
+| Line | Meaning |
 |---|---|
-| файла нет или он от прошлого запуска | DLL не загрузилась: проверить папку и антивирус |
-| `...: Gothic II NotR 2.6, hooking the dialogue menu` | мод загружен |
-| `...: another engine, nothing hooked` | другая версия игры, мод выключен |
-| `ESC: mode ..: End` / `Back` | что найдено по ESC |
-| `ESC: accepted` | пункт выбран |
-| `ESC: the menu ignored Enter` | меню ещё не было готово, нажать ESC ещё раз |
-| `no exit entry` / `row count differs` | ESC передан игре |
+| no file, or it is from an earlier run | the DLL did not load: check the folder and your antivirus |
+| `...: Gothic II NotR 2.6, hooking the dialogue menu` | the mod is loaded |
+| `...: another engine, nothing hooked` | another game version, the mod is off |
+| `ESC: mode ..: End` / `Back` | what ESC found |
+| `ESC: accepted` | the entry was chosen |
+| `ESC: the menu ignored Enter` | the menu was not ready yet, press ESC again |
+| `no exit entry` / `row count differs` | ESC was passed to the game |
 
-## Известные ограничения
+## Known limitations
 
-- Редкие реплики выхода со своим текстом вместо «КОНЕЦ» мод не выбирает.
-- Если Enter назначен на прокрутку списка вверх или вниз, ESC прокрутит список вместо выбора.
-- Проверено в игре только на русском тексте и версии 1.0.0 до переделки по итогам review; следующие изменения проверены тестами.
+- Rare exit entries with their own text instead of the standard end string are not chosen.
+- If Enter is bound to scrolling the list up or down, ESC scrolls instead of choosing.
+- Confirmed in game only with Russian text and the build made before the review fixes; later changes are covered by tests.
 
-## Как устроено
+## How it works
 
-- Перехвачен `zCViewDialogChoice::HandleEvent` (`0x0068EBA0`). `this` там указывает на базу `zCInputCallback`, на `0xEC` байт внутрь окна.
-- Пункты берутся теми же вызовами, что и у `oCInformationManager::CollectInfos`, а в подменю из `oCInfo::listChoices`.
-- Решение принимает `escenddialog::Decide` в `src\EscEndDialogLogic.h`, его проверяет `tests\LogicTest.cpp`.
+- `zCViewDialogChoice::HandleEvent` (`0x0068EBA0`) is hooked. `this` there points to the `zCInputCallback` base, `0xEC` bytes into the view.
+- Entries are collected with the same calls as `oCInformationManager::CollectInfos`, and from `oCInfo::listChoices` in a submenu.
+- `escenddialog::Decide` in `src\EscEndDialogLogic.h` makes the decision; `tests\LogicTest.cpp` checks it.
 
-## Разрешения
+## Permissions
 
-Используйте свободно в любых целях, спрашивать не нужно. Кто распространяет изменённую DLL, прикладывает исходный код (GPL-3.0-or-later). Без гарантий.
+Use it freely for any purpose, no need to ask. Whoever distributes a changed DLL must provide the source code (GPL-3.0-or-later). No warranty.

@@ -1,36 +1,38 @@
-# Моды для «Хроник Миртаны: Архолос»
+# Mods for The Chronicles of Myrtana: Archolos
 
-Плагины Union для «The Chronicles of Myrtana: Archolos» (Gothic II NotR 2.6 fix).
+*Русская версия: [README_RU.md](README_RU.md).*
 
-| Мод | Что делает |
+Union plugins for The Chronicles of Myrtana: Archolos (Gothic II NotR 2.6 fix).
+
+| Mod | What it does |
 |---|---|
-| [EscEndDialog](EscEndDialog/README.md) | ESC выходит из диалога |
+| [EscEndDialog](EscEndDialog/README.md) | ESC leaves a dialogue |
 
-## Разрешение на использование
+## Permissions
 
-Моды разрешено свободно использовать в любых целях, спрашивать не нужно: играть, включать в сборки, выкладывать, переводить, изменять, брать код в свои моды. Одно условие идёт от лицензии [GPL-3.0-or-later](LICENSE): кто распространяет изменённую DLL, прикладывает её исходный код под той же лицензией.
+You may use these mods freely for any purpose, no need to ask: play, put them in mod packs, re-upload, translate, change them, take code into your own mods. One condition comes from the [GPL-3.0-or-later](LICENSE) licence: whoever distributes a changed DLL must provide its source code under the same licence.
 
-Моды неофициальные, без гарантий. На саму игру и на чужие библиотеки это разрешение не распространяется.
+The mods are unofficial and come with no warranty. This permission does not cover the game itself or third-party libraries.
 
-## Установка
+## Install
 
-Скачать архив мода из Releases и положить `.dll` в `System\Autorun\` папки игры при закрытой игре. Удалить мод — удалить этот файл.
+Download a mod's archive from Releases and put the `.dll` into the game's `System\Autorun\` folder while the game is closed. To uninstall, delete that file.
 
-## Сборка и проверки
+## Build and test
 
-Нужны Visual Studio 2022 (C++, CMake) и git.
+Requires Visual Studio 2022 (C++, CMake) and git.
 
 ```powershell
 git config core.hooksPath .githooks
 tools\check.ps1
 ```
 
-`check.ps1` скачивает библиотеки в `deps\`, собирает все моды и запускает тесты: логики каждого мода и загрузки каждой DLL. Он же запускается перед каждым коммитом.
+`check.ps1` downloads the libraries into `deps\`, builds every mod and runs the tests: each mod's logic and loading of each DLL. It also runs before every commit.
 
-## Как выходят изменения
+## How changes are released
 
-1. Pull request в `main`: GitHub Actions собирает и проверяет. Изменён код уже выпущенной версии без нового `VERSION` — проверка не проходит.
-2. Проверки прошли — pull request владельца репозитория сливается сам.
-3. Для каждой новой версии выходит релиз `<Мод>-v<версия>` с архивом.
+1. A pull request to `main` is built and tested by GitHub Actions. It fails if code of an already released version changed without a new `VERSION`.
+2. When the checks pass, a pull request by the repository owner is merged automatically.
+3. Every new version gets a release `<Mod>-v<version>` with an archive.
 
-Новый мод: `tools\new-mod.ps1 -Name Имя`.
+New mod: `tools\new-mod.ps1 -Name Name`.

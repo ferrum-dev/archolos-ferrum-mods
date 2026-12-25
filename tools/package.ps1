@@ -15,6 +15,6 @@ foreach ($license in $licenses) {
 
 foreach ($mod in Get-ChildItem $root -Directory | Where-Object { Test-Path "$($_.FullName)\VERSION" }) {
     $version = (Get-Content "$($mod.FullName)\VERSION" -TotalCount 1).Trim()
-    $files = "$root\build\$($mod.Name)\Release\$($mod.Name).dll", "$($mod.FullName)\README.md", "$root\LICENSE", $notices
+    $files = "$root\build\$($mod.Name)\Release\$($mod.Name).dll", "$($mod.FullName)\README*.md", "$root\LICENSE", $notices
     Compress-Archive -Path $files -DestinationPath "$root\dist\$($mod.Name)-$version.zip" -Force
 }
