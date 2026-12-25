@@ -82,45 +82,32 @@ bool CollectTexts(oCInformationManager& manager, std::vector<std::string>& texts
     return false;
 }
 
-// Row to confirm for this ESC press, or -1 to leave the key to the game.
-int ExitRow(zCViewDialogChoice* view) {
+// What to do with this ESC press.
+escenddialog::Decision Inspect(zCViewDialogChoice* view) {
+    using escenddialog::Why;
+    const escenddialog::Decision pass{escenddialog::Action::PassKey, -1, Why::NoExit};
     if (!ogame || !parser || !zoptions || !GetSettings().enabled)
-        return -1;
+        return pass;
     oCInformationManager& manager = oCInformationManager::GetInformationManager();
     if (view != manager.DlgChoice || !manager.IsWaitingForSelection)
-        return -1;
+        return pass;
 
-    std::vector<std::string> texts;
-    if (!CollectTexts(manager, texts))
-        return -1;
+    escenddialog::Menu menu;
+    if (!CollectTexts(manager, menu.texts))
+        return pass;
+    menu.rows = view->Choices;
+    menu.infoMode = manager.Mode == oCInformationManager::INFO_MGR_MODE_INFO;
+    menu.indexBye = manager.IndexBye;
+    menu.endText = ScriptString("DIALOG_ENDE");
+    menu.backText = ScriptString("DIALOG_BACK");
+    menu.escInSubmenu = GetSettings().escInSubmenu;
 
-    // With nothing to talk about, the game adds its own "End" entry at IndexBye.
-    if (texts.empty() && manager.Mode == oCInformationManager::INFO_MGR_MODE_INFO &&
-        view->Choices == 1 && manager.IndexBye == 0) {
-        Log("ESC: executing the game's own exit entry");
-        return 0;
-    }
-    if (static_cast<int>(texts.size()) != view->Choices) {
-        Log("ESC: menu has %d rows, expected %d - nothing done", view->Choices,
-            static_cast<int>(texts.size()));
-        return -1;
-    }
-
-    const escenddialog::Choice exit =
-        escenddialog::FindExit(texts, ScriptString("DIALOG_ENDE"), ScriptString("DIALOG_BACK"));
-    if (exit.row < 0) {
-        Log("ESC: no exit entry among %d rows (mode %d)", view->Choices, static_cast<int>(manager.Mode));
-        return -1;
-    }
-    if (exit.kind == escenddialog::Kind::Back && !GetSettings().escInSubmenu) {
-        view->ChoiceSelected = exit.row;
-        view->HighlightSelected();
-        Log("ESC: row %d is Back, EscInSubmenu=0 - only highlighted", exit.row);
-        return -1;
-    }
-    Log("ESC: executing row %d (%s, mode %d)", exit.row,
-        exit.kind == escenddialog::Kind::End ? "End" : "Back", static_cast<int>(manager.Mode));
-    return exit.row;
+    const escenddialog::Decision decision = escenddialog::Decide(menu);
+    static const char* const why[] = {"the game's own exit", "End", "Back", "no exit entry",
+                                      "row count differs"};
+    Log("ESC: mode %d, %d rows: %s, row %d, action %d", static_cast<int>(manager.Mode), menu.rows,
+        why[static_cast<int>(decision.why)], decision.row, static_cast<int>(decision.action));
+    return decision;
 }
 
 int __fastcall HandleEvent(void* input, void* edx, int key);
@@ -130,18 +117,28 @@ auto handleEvent = Union::CreateHook(
     GetGameVersion() == Engine_G2A ? reinterpret_cast<void*>(HandleEventAddress) : nullptr,
     &HandleEvent, Union::HookType::Hook_Detours);
 
+// Start a fresh log on every run, so it shows whether this DLL was loaded.
+const bool announced = [] {
+    Log(GetGameVersion() == Engine_G2A ? "EscEndDialog " MOD_VERSION ": Gothic II NotR 2.6, hooking the dialogue menu"
+                                       : "EscEndDialog " MOD_VERSION ": another engine, nothing hooked");
+    return true;
+}();
+
 int __fastcall HandleEvent(void* input, void* edx, int key) {
     if (key != KEY_ESCAPE || !input)
         return handleEvent(input, edx, key);
 
     auto* view = reinterpret_cast<zCViewDialogChoice*>(static_cast<char*>(input) - InputBaseOffset);
-    const int row = ExitRow(view);
-    if (row < 0)
+    const escenddialog::Decision decision = Inspect(view);
+    if (decision.action == escenddialog::Action::PassKey)
         return handleEvent(input, edx, key);
 
-    view->ChoiceSelected = row;
+    view->ChoiceSelected = decision.row;
     view->HighlightSelected();
+    if (decision.action == escenddialog::Action::Highlight)
+        return 1;
     const int handled = handleEvent(input, edx, KEY_RETURN);
+    Log(view->IsDone ? "ESC: accepted" : "ESC: the menu ignored Enter, press ESC again");
     if (zinput)
         zinput->ClearKeyBuffer();
     return handled;
