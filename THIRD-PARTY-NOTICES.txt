@@ -1,0 +1,23 @@
+Archolos mods by ferrum.dev - third-party software
+==================================================
+
+Every <Mod>.dll in this repository is statically linked with the following software.
+Full license texts are in the respective source repositories (exact versions below).
+
+1. Union API - BSD-3-Clause
+   https://github.com/gothicuef/union-api  commit ed2b9dc8ce33f77826aea3f432745ba51833b55e
+
+2. Gothic API - see the repository and the licence notes in its headers
+   https://github.com/gothicuef/gothic-api  commit 65fb327c76f58c751468c8e7df917a86a89b9ed1
+
+3. Microsoft Detours - MIT
+   https://github.com/microsoft/Detours  commit e4bfd6b03e50de46b47abfbd1e46b384f0c5f833
+
+4. zlib - zlib license
+   https://github.com/madler/zlib  commit 51b7f2abdade71cd9bb0e7a373ef2610ec6f9daf
+
+5. libogg - BSD-3-Clause
+   https://github.com/xiph/ogg  commit e1774cd77f471443541596e09078e78fdc342e4f
+
+6. libvorbis - BSD-3-Clause
+   https://github.com/xiph/vorbis  commit bb4047de4c05712bf1fd49b9584c360b8e4e0adf

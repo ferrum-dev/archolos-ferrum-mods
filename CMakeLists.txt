@@ -1,4 +1,4 @@
-# All mods for The Chronicles of Myrtana: Archolos. A mod is a folder with a VERSION file.
+# All mods for The Chronicles of Myrtana: Archolos. A mod is a folder with mod/Version.h.
 cmake_minimum_required(VERSION 3.21)
 project(ArcholosMods LANGUAGES C CXX)
 
@@ -20,8 +20,8 @@ include(cmake/ModCommon.cmake)
 enable_testing()
 add_executable(LoadTest tools/LoadTest.cpp)
 
-file(GLOB versions CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" */VERSION)
+file(GLOB versions CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" */mod/Version.h)
 foreach(version ${versions})
-    get_filename_component(mod "${version}" DIRECTORY)
+    string(REGEX REPLACE "/.*" "" mod "${version}")
     add_subdirectory(${mod})
 endforeach()

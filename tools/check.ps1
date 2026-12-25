@@ -11,7 +11,7 @@ if (-not $cmake) {
 if (-not $cmake) { throw 'CMake not found' }
 $ctest = Join-Path (Split-Path $cmake) 'ctest.exe'
 
-& "$PSScriptRoot\get-deps.ps1"
+& "$PSScriptRoot\get-sdk.ps1"
 & $cmake -S $root -B "$root\build" -G 'Visual Studio 17 2022' -A Win32 -Wno-dev | Out-Null
 if ($LASTEXITCODE) { throw 'configure failed' }
 & $cmake --build "$root\build" --config Release --parallel 8 -- /v:minimal /nologo
@@ -23,7 +23,7 @@ if (-not $Install) { return }
 $game = $env:ARCHOLOS_GAME_DIR
 if (-not $game) { $game = "${env:ProgramFiles(x86)}\Steam\steamapps\common\TheChroniclesOfMyrtana" }
 if (Get-Process Gothic2 -ErrorAction SilentlyContinue) { throw 'The game is running: close it, then install.' }
-foreach ($mod in Get-ChildItem $root -Directory | Where-Object { Test-Path "$($_.FullName)\VERSION" }) {
+foreach ($mod in Get-ChildItem $root -Directory | Where-Object { Test-Path "$($_.FullName)\mod\Version.h" }) {
     $new = "$root\build\$($mod.Name)\Release\$($mod.Name).dll"
     $old = "$game\System\Autorun\$($mod.Name).dll"
     if (Test-Path $old) {

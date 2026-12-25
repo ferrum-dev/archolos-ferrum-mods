@@ -1,38 +1,62 @@
-# Mods for The Chronicles of Myrtana: Archolos
+# Archolos mods by ferrum.dev
 
 *Русская версия: [README_RU.md](README_RU.md).*
 
-Union plugins for The Chronicles of Myrtana: Archolos (Gothic II NotR 2.6 fix).
+Open-source mods for **The Chronicles of Myrtana: Archolos**, built with [Union API](https://github.com/gothicuef/union-api) and [Gothic API](https://github.com/gothicuef/gothic-api). Every mod is a `System\Autorun\<Mod>.dll` plugin: no new game needed, nothing written to savegames.
 
-| Mod | What it does |
-|---|---|
-| [EscEndDialog](EscEndDialog/README.md) | ESC leaves a dialogue |
+**Developed with the help of Claude Sonnet 5.6** (Anthropic AI model): reverse engineering, code, tests and texts were produced in AI-assisted sessions.
+
+> **No warranty.** The author has checked the mods only in the author's own game. Bugs are possible, and the mods
+> have not been tested on other people's setups. Make a save before installing.
+>
+> **No support.** The author made these mods for personal use and will not maintain or update them for others.
+> If they are useful to you, use them however you like.
+
+## Mods
+
+### Quality of life
+
+| Mod | What it does | Version |
+|-----|--------------|---------|
+| [EscEndDialog](EscEndDialog/package/README.md) | **ESC ends the conversation** (in a submenu: the back entry), exactly like Enter. | 1.0.1 |
+
+## Download and install
+
+Ready-to-use archives are on the [Releases](../../releases) page:
+
+- `<Mod>-<version>.zip`: everything: manual install (`Manual\`), readmes in English and Russian, full source, checksums;
+- `<Mod>-<version>-manual.zip`: only the game files (`System\Autorun\`), to unpack straight into the game folder.
+
+Each mod's README explains the settings and its log lines.
 
 ## Permissions
 
-You may use these mods freely for any purpose, no need to ask: play, put them in mod packs, re-upload, translate, change them, take code into your own mods. One condition comes from the [GPL-3.0-or-later](LICENSE) licence: whoever distributes a changed DLL must provide its source code under the same licence.
+**Use these mods however you like, without asking:** include them in mod packs, re-upload, translate, change them, take code for your own mods, fork the repository. Credit is welcome but not required.
+The only condition comes from the GPL licence: if you publish a **changed DLL**, publish its source code as well (GPL-3.0-or-later).
 
-The mods are unofficial and come with no warranty. This permission does not cover the game itself or third-party libraries.
+## Building
 
-## Install
-
-Download a mod's archive from Releases and put the `.dll` into the game's `System\Autorun\` folder while the game is closed. To uninstall, delete that file.
-
-## Build and test
-
-Requires Visual Studio 2022 (C++, CMake) and git.
+Requirements: Visual Studio 2022 Build Tools (MSVC, x86), CMake, Git, PowerShell 5.1.
 
 ```powershell
-git config core.hooksPath .githooks
-tools\check.ps1
+git config core.hooksPath .githooks                                  # tests before every commit
+powershell -ExecutionPolicy Bypass -File tools\check.ps1             # libraries, build, all tests
+powershell -ExecutionPolicy Bypass -File tools\Build-ModRelease.ps1  # release archives in dist\
 ```
 
-`check.ps1` downloads the libraries into `deps\`, builds every mod and runs the tests: each mod's logic and loading of each DLL. It also runs before every commit.
+A pull request to `main` is built and tested by GitHub Actions, then merged; every new mod version gets a release. New mod: `tools\new-mod.ps1 -Name Name`.
 
-## How changes are released
+## Repository layout
 
-1. A pull request to `main` is built and tested by GitHub Actions. It fails if code of an already released version changed without a new `VERSION`.
-2. When the checks pass, a pull request by the repository owner is merged automatically.
-3. Every new version gets a release `<Mod>-v<version>` with an archive.
+```
+<Mod>\mod\        DLL source and Version.h
+<Mod>\tests\      unit tests and notes on checking in game
+<Mod>\package\    readmes, changelog, development notes, build-release.ps1
+cmake\            shared build rules
+tools\            get-sdk.ps1, check.ps1, Build-ModRelease.ps1, Test-Release.ps1, releases.ps1, new-mod.ps1
+```
 
-New mod: `tools\new-mod.ps1 -Name Name`.
+## License
+
+GPL-3.0-or-later (see [LICENSE](LICENSE)). Third-party libraries: [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+The Chronicles of Myrtana: Archolos © The Modders; Gothic II © Piranha Bytes / THQ Nordic. These are unofficial fan modifications and contain no game files.

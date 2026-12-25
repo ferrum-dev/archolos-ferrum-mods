@@ -1,4 +1,15 @@
+# build output
 build/
-deps/
+out/
+.vs/
+*.user
+
+# release archives of tools\Build-ModRelease.ps1 (they go to GitHub releases)
 dist/
 backup/
+
+# libraries from tools\get-sdk.ps1
+deps/
+
+# game logs
+*.log

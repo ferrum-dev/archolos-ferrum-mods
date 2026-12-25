@@ -1,13 +1,10 @@
 # add_mod(): call from <Mod>/CMakeLists.txt. The folder name is the mod and DLL name.
-# Sources: src/*.cpp. Logic tests: tests/*Test.cpp (no engine there).
+# Layout: mod/ sources and Version.h, tests/*Test.cpp (no engine there), package/ release texts.
 function(add_mod)
     get_filename_component(mod "${CMAKE_CURRENT_SOURCE_DIR}" NAME)
-    file(STRINGS VERSION version LIMIT_COUNT 1)
-
-    file(GLOB sources CONFIGURE_DEPENDS src/*.cpp src/*.h)
+    file(GLOB sources CONFIGURE_DEPENDS mod/*.cpp mod/*.h)
     add_library(${mod} SHARED ${sources})
     target_link_libraries(${mod} PRIVATE gothic_api union_api_lib)
-    target_compile_definitions(${mod} PRIVATE MOD_VERSION="${version}")
 
     file(GLOB tests CONFIGURE_DEPENDS tests/*Test.cpp)
     if(NOT tests)
