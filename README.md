@@ -53,7 +53,7 @@ A pull request to `main` is built and tested by GitHub Actions, then merged; eve
 <Mod>\tests\      unit tests and notes on checking in game
 <Mod>\package\    readmes, changelog, development notes, build-release.ps1
 cmake\            shared build rules
-tools\            get-sdk.ps1, check.ps1, Build-ModRelease.ps1, Test-Release.ps1, releases.ps1, new-mod.ps1
+tools\            get-sdk.ps1, check.ps1, Build-ModRelease.ps1, Test-Release.ps1, releases.ps1, releases-test.ps1, new-mod.ps1
 ```
 
 ## License

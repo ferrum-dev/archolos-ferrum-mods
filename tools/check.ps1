@@ -18,6 +18,7 @@ if ($LASTEXITCODE) { throw 'configure failed' }
 if ($LASTEXITCODE) { throw 'build failed' }
 & $ctest --test-dir "$root\build" -C Release --output-on-failure --no-tests=error
 if ($LASTEXITCODE) { throw 'tests failed' }
+& "$PSScriptRoot\releases-test.ps1"
 
 if (-not $Install) { return }
 $game = $env:ARCHOLOS_GAME_DIR

@@ -19,7 +19,7 @@ The user allowed (2026-12-24), for every mod here: commits, pushes, pull request
 After any change:
 
 1. Change the code, add or update tests.
-2. `tools\check.ps1` with 0 FAIL. If `<Mod>\mod` or `<Mod>\CMakeLists.txt` changed and that version is already released, raise `MOD_VERSION`, add a `CHANGELOG.md` entry (it becomes the release notes) and update the documentation.
+2. `tools\check.ps1` with 0 FAIL. If `<Mod>\mod` or `<Mod>\CMakeLists.txt` changed (or, for every mod, the root `CMakeLists.txt`, `cmake\` or `tools\get-sdk.ps1`) and that version is already released, raise `MOD_VERSION`, add a `CHANGELOG.md` entry (it becomes the release notes) and update the documentation.
 3. Branch, commit, push, `gh pr create`. CI builds, tests, merges the pull request and releases `<Mod>-v<version>`. Do not poll CI.
 4. If the game is closed, `tools\check.ps1 -Install`.
 
@@ -30,7 +30,7 @@ After any change:
 - Do not change antivirus settings. If exe files cannot be written or started (`LNK1104`, "used by another process"), that is Bitdefender: tell the user.
 - Do not force-close the game or install a DLL while it runs. A copy of a replaced DLL stays in `backup\`.
 - Do not delete or overwrite anything that is not ours without a copy.
-- Libraries may be downloaded into `deps\` (allowed by the user); versions are pinned in `tools\get-deps.ps1`.
+- Libraries may be downloaded into `deps\` (allowed by the user); versions are pinned in `tools\get-sdk.ps1`.
 - Keep engine-free logic in `mod\<Mod>Logic.h` and test it. Only a test in the game confirms that a mod works there: say so.
 
 ## Commands
