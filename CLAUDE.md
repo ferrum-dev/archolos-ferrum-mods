@@ -1,38 +1,44 @@
-# Моды для «Хроник Миртаны: Архолос»
+# Mods for The Chronicles of Myrtana: Archolos
 
-Один репозиторий на все моды (приватный, `ferrum-dev/archolos-mods`). Мод — это папка с файлом `VERSION`. Плагины Union (C++, Win32) для `Gothic2.exe` 2.6 fix.
+One repository for all mods (private, `ferrum-dev/archolos-mods`). A mod is a folder with a `VERSION` file. Union plugins (C++, Win32) for `Gothic2.exe` 2.6 fix.
 
-## Разрешение на использование
+## Language
 
-Все моды из этой папки разрешено свободно использовать в любых целях: играть, включать в сборки, выкладывать, переводить, изменять, брать код в свои моды. Разрешения спрашивать не нужно. Одно условие идёт от лицензии GPL-3.0-or-later: кто распространяет изменённую DLL, прикладывает её исходный код под той же лицензией. Это разрешение касается только наших модов, не самой игры и не чужих библиотек. Писать это в README каждого мода.
+- Talk to the user in Russian.
+- Everything on GitHub is in English: commit messages, pull request titles and bodies, release notes, the repository description, documentation, code comments, this file.
+- A mod's documentation is `README.md` (English) with a Russian copy `README_RU.md`; keep both up to date.
 
-## Что делать без вопросов
+## Permission to use
 
-Пользователь разрешил (2026-12-24) для всех модов этой папки: коммиты, пуши, pull request'ы, их слияние и релизы. Всё, что читает пользователь, пиши по-русски.
+All mods in this folder may be used freely for any purpose: playing, mod packs, re-uploading, translating, changing, taking code into other mods, without asking. One condition comes from GPL-3.0-or-later: whoever distributes a changed DLL provides its source under the same licence. This covers only our mods, not the game or third-party libraries. State it in every mod's README.
 
-Порядок после любого изменения:
+## Do without asking
 
-1. Изменить код, добавить или обновить тесты.
-2. `tools\check.ps1` — 0 FAIL. Если изменён `<Мод>\src` или `<Мод>\CMakeLists.txt`, а версия уже выпущена, поднять `<Мод>\VERSION` и обновить документацию мода.
-3. Ветка, коммит, пуш, `gh pr create`. CI соберёт, проверит, сольёт pull request и выпустит релиз `<Мод>-v<версия>`. CI не опрашивать.
-4. Если игра закрыта, `tools\check.ps1 -Install`.
+The user allowed (2026-12-24), for every mod here: commits, pushes, pull requests, merging them, and releases.
 
-## Правила
+After any change:
 
-- Репозиторий не делать публичным без прямой просьбы.
-- Проверку при коммите (`.githooks`) не пропускать, при FAIL не устанавливать.
-- Не менять настройки антивируса. Если exe не создаются или не запускаются (`LNK1104`, «занят другим процессом»), это Bitdefender: сказать пользователю.
-- Игру не закрывать принудительно и не ставить DLL, пока она запущена. Перед заменой DLL остаётся копия в `backup\`.
-- Ничего чужого не удалять и не перезаписывать без копии.
-- Нужные библиотеки можно скачивать в `deps\` (разрешено пользователем); версии закреплены в `tools\get-deps.ps1`.
-- Логику без движка выносить в `src\<Мод>Logic.h` и покрывать тестами. Что мод работает в игре, подтверждает только проверка в игре: так и писать.
+1. Change the code, add or update tests.
+2. `tools\check.ps1` with 0 FAIL. If `<Mod>\src` or `<Mod>\CMakeLists.txt` changed and that version is already released, raise `<Mod>\VERSION` and update the mod's documentation.
+3. Branch, commit, push, `gh pr create`. CI builds, tests, merges the pull request and releases `<Mod>-v<version>`. Do not poll CI.
+4. If the game is closed, `tools\check.ps1 -Install`.
 
-## Команды
+## Rules
+
+- Never make the repository public unless asked directly.
+- Do not skip the commit check (`.githooks`); do not install when tests FAIL.
+- Do not change antivirus settings. If exe files cannot be written or started (`LNK1104`, "used by another process"), that is Bitdefender: tell the user.
+- Do not force-close the game or install a DLL while it runs. A copy of a replaced DLL stays in `backup\`.
+- Do not delete or overwrite anything that is not ours without a copy.
+- Libraries may be downloaded into `deps\` (allowed by the user); versions are pinned in `tools\get-deps.ps1`.
+- Keep engine-free logic in `src\<Mod>Logic.h` and test it. Only a test in the game confirms that a mod works there: say so.
+
+## Commands
 
 ```powershell
-tools\check.ps1              # собрать всё и прогнать тесты
-tools\check.ps1 -Install     # то же и поставить DLL в игру
-tools\new-mod.ps1 -Name Имя  # каркас нового мода
+tools\check.ps1              # build everything and run the tests
+tools\check.ps1 -Install     # the same, then copy the DLLs into the game
+tools\new-mod.ps1 -Name Name # skeleton of a new mod
 ```
 
-Папка игры по умолчанию — стандартная папка Steam, другую задаёт `ARCHOLOS_GAME_DIR`.
+The game folder defaults to the standard Steam one; `ARCHOLOS_GAME_DIR` overrides it.
